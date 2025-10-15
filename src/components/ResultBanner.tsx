@@ -1,7 +1,10 @@
 import React from 'react'
 
 const ResultBanner = ({ message }:{ message: string }) => (
-  <div style={{marginTop:12,padding:10,background:'#def',borderRadius:6}}>{message}</div>
+  <div role="status" aria-live="polite" className={`result ${message==='Correct' ? 'success' : 'error'}`}>
+    <span style={{marginRight:10}}>{message==='Correct' ? '✅' : '⚠️'}</span>
+    <span>{message}</span>
+  </div>
 )
 
 export default ResultBanner

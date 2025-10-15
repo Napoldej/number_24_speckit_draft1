@@ -15,10 +15,11 @@ export function tokenize(expr: string): Array<number|string> {
 
 export function validateExpression(expr: string, roundNumbers: number[]) {
   try {
-    // Normalize common unicode operators to ASCII equivalents so tokenizer recognizes them
-    const normalized = expr
-      .replace(/\u00D7|\u2715|\u2716/g, '*') // ×, ✕, ✖ -> *
-      .replace(/\u00F7/g, '/') // ÷ -> /
+      // Trim and normalize common unicode operators to ASCII equivalents so tokenizer recognizes them
+      const normalized = expr.trim()
+        .replace(/\u00D7|\u2715|\u2716|\u00B7|\u22C5/g, '*') // ×, ✕, ✖, ·, ⋅ -> *
+        .replace(/\u00F7|\u2215/g, '/') // ÷ and division slash
+        .replace(/×/g, '*')
     const tokens = tokenize(normalized)
     // Check tokens only contain allowed operators/parentheses/numbers
     for (const t of tokens) {

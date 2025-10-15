@@ -60,6 +60,9 @@ Total tasks: TBA (see list)
 - [ ] T021 [US3] Ensure app state persists while tab open (use React state) and does not reset between rounds unless refreshed at `./src/pages/index.tsx`  
 - [ ] T022 [US3] Add UI polish: round counter and optional solved indicator at `./src/components/SessionInfo.tsx`  
 - [ ] T023 [US3] Add smoke test to play 100 consecutive rounds (scripted) and assert no memory errors at `./tests/smoke/rounds100.spec.ts`
+ - [x] T021 [US3] Ensure app state persists while tab open (use React state) and does not reset between rounds unless refreshed at `./src/pages/index.tsx`  
+ - [x] T022 [US3] Add UI polish: round counter and optional solved indicator at `./src/components/SessionInfo.tsx`  
+ - [ ] T023 [US3] Add smoke test to play 100 consecutive rounds (scripted) and assert no memory errors at `./tests/smoke/rounds100.spec.ts`
 
 ## Final Phase — Polish & Cross-cutting
 

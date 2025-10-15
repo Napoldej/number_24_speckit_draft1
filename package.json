@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build && next export -o out",
-    "preview": "serve out -s",
+  "dev": "next dev",
+  "build": "next build",
+  "preview": "serve out -s",
     "lint": "echo 'no lint configured' && exit 0",
     "test": "echo 'no tests configured' && exit 0"
   },

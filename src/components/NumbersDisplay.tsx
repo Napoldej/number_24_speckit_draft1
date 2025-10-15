@@ -2,11 +2,11 @@ import React from 'react'
 
 const NumbersDisplay = ({ numbers = [] }: { numbers?: number[] }) => {
   return (
-    <div style={{display:'flex',gap:12,marginBottom:12}}>
+    <ul className="numbers" aria-label="Round numbers">
       {numbers.map((n,i)=> (
-        <div key={i} style={{padding:12,background:'#eee',borderRadius:6,minWidth:48,textAlign:'center'}}>{n}</div>
+        <li key={i} className="badge" aria-hidden="true">{n}</li>
       ))}
-    </div>
+    </ul>
   )
 }
 
