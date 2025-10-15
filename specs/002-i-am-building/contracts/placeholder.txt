@@ -1,0 +1,1 @@
+No server APIs are required for this feature. If analytics or persistence are added later, add OpenAPI contracts here.
