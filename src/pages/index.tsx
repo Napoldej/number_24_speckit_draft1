@@ -14,6 +14,7 @@ const HomePage = () => {
   const [resultMsg, setResultMsg] = useState<string | null>(null)
   const [roundsPlayed, setRoundsPlayed] = useState(0)
   const [solvedCount, setSolvedCount] = useState(0)
+  const [loading, setLoading] = useState(false)
 
   useEffect(() => {
     setNumbers(generateRound())
@@ -35,10 +36,16 @@ const HomePage = () => {
   }
 
   const handleSkip = () => {
-    setNumbers(generateRound())
-    setInput('')
+    // run generation asynchronously so the UI doesn't freeze
+    setLoading(true)
     setResultMsg(null)
-    setRoundsPlayed(r=>r+1)
+    setInput('')
+    setTimeout(() => {
+      const next = generateRound(numbers)
+      setNumbers(next)
+      setRoundsPlayed(r=>r+1)
+      setLoading(false)
+    }, 10)
   }
 
   return (
@@ -58,7 +65,7 @@ const HomePage = () => {
             <EquationInput value={input} onChange={setInput} onAnswer={handleAnswer} onSkip={handleSkip} />
 
             <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:16,marginTop:8}}>
-              <Controls onAnswer={handleAnswer} onSkip={handleSkip} />
+              <Controls onAnswer={handleAnswer} onSkip={handleSkip} disabled={loading} />
               <div style={{flex:1}} />
             </div>
 
